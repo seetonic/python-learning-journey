@@ -17,6 +17,8 @@ def show_contact(contacts):
     if len(contacts) == 0:
             print("No Contact yet.")
             return
+
+    contacts.sort(key=lambda c: c['name'].lower())
     
     for num, contact in enumerate(contacts, start=1):
         print(f"{num}. Name: {contact['name']} | Phone Number: {contact['phone']} | Email: {contact['email']}")
@@ -29,6 +31,16 @@ def add_contact(contacts):
     if name == "" or phone == "" or email == "":
         print("Fields cannot be empty.")
         return
+
+    if not phone.isdigit():
+        print("Phone number must contain only digits.")
+        return
+
+    for contact in contacts:
+        if name.lower() == contact['name'].lower():
+            print(f"{contact['name']} already exists.")
+            return
+        
     contacts.append({"name": name, "phone": phone,"email": email })
     save_contact(contacts)
     print("Contact added.")
@@ -66,6 +78,10 @@ def edit_contact(contacts):
         choose = int(input("Choose: (1) Name (2) Phone Number (3) Email "))
         if choose == 1:
             new_name = input("enter the name: ").strip().title()
+            for i,contact in enumerate(contacts, start=1):
+                if new_name.lower() == contact['name'].lower():
+                    print(f"{new_name} already exists.")
+                    return
             if new_name == "":
                 print("Contact cannot be empty.")
                 return
@@ -75,6 +91,11 @@ def edit_contact(contacts):
             if new_phone == "":
                 print("Contact cannot be empty.")
                 return
+
+            if not new_phone.isdigit():
+                print("Phone number must contain only digits.")
+                return
+    
             contacts[number - 1]["phone"] = new_phone
         elif choose == 3:
             new_email = input("enter the email: ").strip().lower()
@@ -95,7 +116,7 @@ def delete_contact(contacts):
     show_contact(contacts)
 
     if len(contacts) == 0:
-        print("No tasks yet.")
+        print("No contacts yet.")
         return
 
     try:
